@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keyforge: keyboard layout optimizer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>keyforge</h1>
+  <p class="tagline">Your keyboard layout is a decision, not a law of nature.
+  Score the classics against text you actually type, then search for better.</p>
+</header>
+
+<main>
+  <section class="panel" id="corpus-panel">
+    <div class="panel-head">
+      <h2>Corpus</h2>
+      <div class="chips">
+        <button class="chip active" data-corpus="prose">Prose sample</button>
+        <button class="chip" data-corpus="code">Code sample</button>
+        <button class="chip" data-corpus="custom">Your text</button>
+      </div>
+    </div>
+    <textarea id="corpus" rows="6" spellcheck="false"></textarea>
+    <p class="hint" id="corpus-meta"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Layouts, scored</h2>
+      <span class="hint">effort per keystroke, lower is better</span>
+    </div>
+    <div id="compare"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="board-title">Board</h2>
+      <span class="hint">key shade is letter frequency in the corpus</span>
+    </div>
+    <div id="board"></div>
+    <div id="stats" class="stats"></div>
+    <h3>Finger load</h3>
+    <div id="fingers"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Forge a layout</h2>
+      <span class="hint">simulated annealing, then a greedy polish to a certified local optimum</span>
+    </div>
+    <div class="controls">
+      <label>Seed <input id="seed" type="number" value="7"></label>
+      <label>Iterations <input id="iterations" type="number" value="60000" step="10000" min="1000" max="200000"></label>
+      <label>Pin letters <input id="pin" type="text" value="zxcv" maxlength="24" spellcheck="false"></label>
+      <button id="optimize" class="primary">Optimize</button>
+    </div>
+    <p class="hint">Pinning keeps letters where QWERTY put them. Pin zxcv to keep
+    the undo, cut, copy, and paste shortcuts under the same fingers, the
+    compromise Colemak makes.</p>
+    <p id="optimize-result" class="result"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Effort model: row and finger base costs, same-finger bigram penalty,
+  row-jump penalty, hand-alternation and inward-roll bonuses. Every weight is
+  in <code>keyforge/effort.py</code>, argue with them and re-run.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

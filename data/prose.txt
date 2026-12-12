@@ -1,0 +1,56 @@
+The history of the keyboard is a history of compromises that outlived the
+machines they were made for. When the first typewriters appeared, the keys
+were arranged to keep the mechanical arms from jamming, and the arrangement
+that survived was the one we still use. Nobody designed it for fingers. It
+was designed for metal, and then habit did the rest. Generations of typists
+learned the pattern, schools taught it, employers expected it, and every
+attempt to replace it ran into the same quiet problem: the cost of learning
+something new is paid by one person, while the benefit arrives slowly and is
+hard to measure.
+
+And yet the alternative layouts never quite went away. Dvorak argued that
+the most common letters should sit under the strongest fingers, that the
+hands should take turns, and that the fingers should roll inward rather than
+stumble outward. Colemak kept the familiar shortcut keys in place and moved
+only what needed moving. Each design is a different answer to the same
+question: given that English is not uniform, that some letters appear in
+nearly every sentence while others show up once in a page, where should the
+letters live?
+
+The question is more interesting than it first looks. Letter frequency is
+only the beginning. Pairs of letters matter just as much, because typing is
+a sequence, not a set of isolated presses. The pair th begins thousands of
+common words. The pair er ends them. A layout that puts e and r on the same
+finger forces that finger to do double duty in word after word, while a
+layout that separates them lets the hands share the work. Good design is
+about the transitions: which finger follows which, whether the hands
+alternate, whether a word can be typed as one smooth roll across the home
+row or demands a series of awkward jumps between rows.
+
+There is also the question of what the typist actually writes. A novelist, a
+programmer, and a data entry clerk produce very different streams of
+characters. Code is full of brackets, short names, and repeated keywords.
+Prose leans on a small set of common words. Chat messages are shorter and
+more casual. A layout optimized for one stream may be merely decent for
+another, which suggests the honest answer is not a single perfect layout but
+a tool: measure the text you really type, state your assumptions about what
+makes a keystroke expensive, and search for the arrangement that fits.
+
+That is what this project does. It treats the layout as an optimization
+problem with a transparent cost model. Every assumption is a number you can
+read and argue with: how much a pinky press costs relative to an index
+finger, how punishing a same finger pair should be, how much credit hand
+alternation deserves. Change the numbers and the answer changes. Feed it a
+different corpus and the answer changes again. The search itself is
+simulated annealing, the same family of methods used to fold proteins and
+route delivery trucks, because the space of possible layouts is far too
+large to enumerate and far too structured to search at random.
+
+Whether anyone should actually switch layouts is a separate question, and
+the honest answer is that it depends. The measured gains are real but
+modest, the learning curve is measured in weeks, and the rest of the world
+still uses the old arrangement. But there is something satisfying about
+seeing the problem clearly: a century old compromise, a measurable cost, and
+a search procedure that finds arrangements no committee would have proposed.
+The keyboard on your desk is not a law of nature. It is a decision, and
+decisions can be revisited with better tools than the ones that made them.

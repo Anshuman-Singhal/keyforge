@@ -1,0 +1,71 @@
+def parse_config(path, defaults=None):
+    config = dict(defaults or {})
+    with open(path) as handle:
+        for line in handle:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            key, _, value = line.partition("=")
+            config[key.strip()] = value.strip()
+    return config
+
+
+class ConnectionPool:
+    def __init__(self, size, timeout=30):
+        self.size = size
+        self.timeout = timeout
+        self.available = []
+        self.in_use = set()
+
+    def acquire(self):
+        if self.available:
+            conn = self.available.pop()
+        elif len(self.in_use) < self.size:
+            conn = self.connect()
+        else:
+            raise TimeoutError("no connections available")
+        self.in_use.add(conn)
+        return conn
+
+    def release(self, conn):
+        self.in_use.discard(conn)
+        if conn.is_healthy():
+            self.available.append(conn)
+        else:
+            conn.close()
+
+
+def render_report(rows, columns, sort_key=None):
+    if sort_key is not None:
+        rows = sorted(rows, key=lambda row: row[sort_key])
+    widths = []
+    for column in columns:
+        width = max(len(str(row[column])) for row in rows)
+        widths.append(max(width, len(column)))
+    header = "  ".join(column.ljust(width) for column, width in zip(columns, widths))
+    lines = [header, "-" * len(header)]
+    for row in rows:
+        cells = [str(row[column]).ljust(width) for column, width in zip(columns, widths)]
+        lines.append("  ".join(cells))
+    return "\n".join(lines)
+
+
+async def fetch_all(urls, session, limit=10):
+    semaphore = asyncio.Semaphore(limit)
+
+    async def fetch(url):
+        async with semaphore:
+            async with session.get(url) as response:
+                return await response.text()
+
+    return await asyncio.gather(*(fetch(url) for url in urls))
+
+
+def merge_intervals(intervals):
+    merged = []
+    for start, end in sorted(intervals):
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+        else:
+            merged.append((start, end))
+    return merged
