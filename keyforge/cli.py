@@ -33,7 +33,10 @@ def resolve_layout(spec):
     if spec in NAMED_LAYOUTS:
         return NAMED_LAYOUTS[spec]
     if "/" in spec:
-        return Layout("custom", spec.lower())
+        try:
+            return Layout("custom", spec.lower())
+        except ValueError as exc:
+            raise SystemExit("invalid layout %r: %s" % (spec, exc))
     raise SystemExit(
         "unknown layout %r; use one of %s or rows like "
         "'qwertyuiop/asdfghjkl;/zxcvbnm,./'"
@@ -111,10 +114,13 @@ def cmd_analyze(args):
 def cmd_optimize(args):
     stats = load_stats(args.corpus)
     start = resolve_layout(args.start)
-    result = optimize(
-        start, stats, seed=args.seed, iterations=args.iterations,
-        pinned=args.pin,
-    )
+    try:
+        result = optimize(
+            start, stats, seed=args.seed, iterations=args.iterations,
+            pinned=args.pin,
+        )
+    except ValueError as exc:
+        raise SystemExit(str(exc))
     print("start: %s (effort %.4f), seed %d, %d iterations, pinned: %s"
           % (start.name, result.start_score, args.seed, args.iterations,
              args.pin or "none"))

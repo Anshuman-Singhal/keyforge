@@ -97,6 +97,8 @@ def optimize(start_layout, stats, seed=7, iterations=60000, pinned=(),
     where QWERTY put them, the same compromise Colemak makes).
     Deterministic for a given seed, corpus, and start layout.
     """
+    if iterations < 0:
+        raise ValueError("iterations must be 0 or more, got %r" % (iterations,))
     pinned = tuple(sorted(set(pinned)))
     unknown = [c for c in pinned if c not in LETTERS]
     if unknown:

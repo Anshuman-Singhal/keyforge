@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+from keyforge.cli import resolve_layout
 from keyforge.corpus import CorpusStats
 from keyforge.effort import breakdown, score
 from keyforge.layouts import CHARSET, LETTERS, NAMED_LAYOUTS, Layout
@@ -163,6 +164,16 @@ class OptimizeTests(unittest.TestCase):
     def test_bad_pin_rejected(self):
         with self.assertRaises(ValueError):
             optimize(NAMED_LAYOUTS["qwerty"], self.stats, pinned="z1")
+
+    def test_negative_iterations_rejected(self):
+        with self.assertRaises(ValueError):
+            optimize(NAMED_LAYOUTS["qwerty"], self.stats, iterations=-5)
+
+
+class CliTests(unittest.TestCase):
+    def test_invalid_custom_layout_is_a_clean_error(self):
+        with self.assertRaises(SystemExit):
+            resolve_layout("qwertyuiop/asdfghjkl/zxcvbnm")
 
 
 if __name__ == "__main__":
