@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from keyforge.cli import resolve_layout
+from keyforge.cli import load_stats, resolve_layout
 from keyforge.corpus import CorpusStats
 from keyforge.effort import breakdown, score
 from keyforge.layouts import CHARSET, LETTERS, NAMED_LAYOUTS, Layout
@@ -174,6 +174,10 @@ class CliTests(unittest.TestCase):
     def test_invalid_custom_layout_is_a_clean_error(self):
         with self.assertRaises(SystemExit):
             resolve_layout("qwertyuiop/asdfghjkl/zxcvbnm")
+
+    def test_missing_corpus_is_a_clean_error(self):
+        with self.assertRaises(SystemExit):
+            load_stats(os.path.join(DATA, "no-such-corpus.txt"))
 
 
 if __name__ == "__main__":

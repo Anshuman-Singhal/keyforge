@@ -25,8 +25,15 @@ HEAT_GLYPHS = " .:-=+*#%@"
 
 
 def load_stats(corpus_path):
-    with open(corpus_path, encoding="utf-8") as handle:
-        return CorpusStats(handle.read())
+    try:
+        with open(corpus_path, encoding="utf-8") as handle:
+            return CorpusStats(handle.read())
+    except OSError as exc:
+        raise SystemExit(
+            "cannot read corpus %r: %s" % (corpus_path, exc.strerror or exc)
+        )
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise SystemExit("invalid corpus %r: %s" % (corpus_path, exc))
 
 
 def resolve_layout(spec):
